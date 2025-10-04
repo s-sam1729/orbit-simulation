@@ -52,7 +52,7 @@
                 # Helper functions
                 get_asteroid_data <- function(asteroid_name) {
                   url <- paste0("https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=", URLencode(asteroid_name))
-                  response <- webr::http_get_proxy(url) 
+                  response <- httr::GET(url, httr::user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36")) 
                   if (httr::status_code(response) != 200) stop("Failed to fetch data from JPL.")
                   data <- jsonlite::fromJSON(httr::content(response, "text", encoding = "UTF-8"))
                   if (!is.null(data$code) || is.null(data$orbit)) stop("Object not found or no orbital data.")
@@ -154,3 +154,4 @@
 
 </body>
 </html>
+
